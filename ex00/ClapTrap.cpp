@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 17:10:39 by rorollin          #+#    #+#             */
-/*   Updated: 2026/02/26 17:52:32 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/02/28 18:53:20 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ ClapTrap::~ClapTrap()
 
 ClapTrap::ClapTrap(std::string name) : _name(name), _hp(10), _ep(10), _ad(10)
 {
-	std::cout << "Parametrized Claptrap Destructor with name : " << name << "\n";
+	std::cout << "Parametrized Claptrap Constructor with name : " << name << "\n";
 }
 
 ClapTrap::ClapTrap(const ClapTrap &clap) : _name(clap._name), _hp(clap._hp), _ep(clap._ep), _ad(clap._ad)
@@ -51,6 +51,11 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &clap)
 
 void	ClapTrap::attack(const std::string &target)
 {
+	if (_hp == 0)
+	{
+		std::cout << selfName() << " tries to attack " << target << " but has no remaining hp!\n";
+		return ;
+	}
 	if (_ep == 0)
 	{
 		std::cout << selfName() << " tries to attack " << target << " but has no remaining energy points!\n";
@@ -78,6 +83,11 @@ void	ClapTrap::takeDamage(unsigned int amount)
 
 void	ClapTrap::beRepaired(unsigned int amount)
 {
+	if (_hp == 0)
+	{
+		std::cout << selfName() << " is trying to repair itself, but has no hp.\n";
+		return ;
+	}
 	if (_ep == 0)
 	{
 		std::cout << selfName() << " is trying to repair itself, but has no energy.\n";
