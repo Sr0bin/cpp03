@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 17:11:16 by rorollin          #+#    #+#             */
-/*   Updated: 2026/02/28 19:12:45 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/02/28 19:21:23 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ protected:
 	virtual std::string	selfName() const;
 public:
 	ClapTrap();
-	~ClapTrap();
+	virtual ~ClapTrap();
 	ClapTrap(const ClapTrap &clap);
 	ClapTrap(std::string name);
 	ClapTrap &operator=(const ClapTrap &clap);
