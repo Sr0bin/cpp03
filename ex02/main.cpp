@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 17:46:36 by rorollin          #+#    #+#             */
-/*   Updated: 2026/02/28 19:15:03 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/02/28 19:22:50 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 
 int	main()
 {
+	{
 	ClapTrap Default;
 	ClapTrap Thibault("Thibault");
 
@@ -27,8 +28,9 @@ int	main()
 	Thibault.takeDamage(9);
 	Thibault.takeDamage(9);
 	Thibault.attack("Default");
+	}
 
-
+	{
 	ScavTrap Antoine("Antoine");
 	Antoine.attack("Thibault");
 	Antoine.takeDamage(99);
@@ -37,7 +39,9 @@ int	main()
 	Antoine.takeDamage(99);
 	Antoine.attack("Thibault");
 	Antoine.guardGate();
+	}
 
-	FragTrap Florian("Florian");
-	Florian.highFivesGuys();
+	FragTrap *Florian = new FragTrap("Florian");
+	Florian->highFivesGuys();
+	delete Florian;
 }
