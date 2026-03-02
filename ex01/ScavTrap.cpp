@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 18:19:48 by rorollin          #+#    #+#             */
-/*   Updated: 2026/02/28 19:11:00 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/03/02 13:54:36 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,12 +42,10 @@ ScavTrap::ScavTrap(const ScavTrap &scav) : ClapTrap(scav), _gateKeeping(scav._ga
 
 ScavTrap &ScavTrap::operator=(const ScavTrap &scav)
 {
+	std::cout << selfName() << " Copy assignement operator called.\n";
 	if (this != &scav)
 	{
-		_name = scav._name;
-		_hp   = scav._hp;
-		_ep   = scav._ep;
-		_ad   = scav._ad;
+		ClapTrap::operator=(scav);
 		_gateKeeping = scav._gateKeeping;
 	}
 	return (*this);

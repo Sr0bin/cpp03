@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 17:10:39 by rorollin          #+#    #+#             */
-/*   Updated: 2026/02/28 18:53:20 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/03/02 14:46:20 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,9 @@ void	ClapTrap::attack(const std::string &target)
 		return ;
 	}
 	_ep--;
-	std::cout << selfName() << " attacks " << target << " , causing " << _ad << " points of damage!\n";
+	std::cout << selfName() << " attacks " << target << " ,causing " << _ad << " points of damage!\n";
 }
+
 void	ClapTrap::takeDamage(unsigned int amount)
 {
 	if (_hp == 0)
@@ -93,7 +94,7 @@ void	ClapTrap::beRepaired(unsigned int amount)
 		std::cout << selfName() << " is trying to repair itself, but has no energy.\n";
 		return ;
 	}
-	if (amount > _ep)
+	if (amount > _ep + 1)
 	{
 		std::cout << selfName() << " tries to repair " << amount << "hp but only repairs "
 			<< _ep << "hp.\n";
@@ -102,5 +103,4 @@ void	ClapTrap::beRepaired(unsigned int amount)
 	}
 	std::cout << selfName() << " repairs itself " << amount << "hp.\n";
 	_ep -= amount;
-
 }

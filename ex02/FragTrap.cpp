@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 19:05:57 by rorollin          #+#    #+#             */
-/*   Updated: 2026/02/28 19:15:32 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/03/02 14:23:57 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,13 +42,9 @@ FragTrap::FragTrap(const FragTrap &frag) : ClapTrap(frag)
 
 FragTrap &FragTrap::operator=(const FragTrap &scav)
 {
+	std::cout << scav.selfName() << " Copy assignement operator called.\n";
 	if (this != &scav)
-	{
-		_name = scav._name;
-		_hp   = scav._hp;
-		_ep   = scav._ep;
-		_ad   = scav._ad;
-	}
+		ClapTrap::operator=(scav);
 	return (*this);
 }
 

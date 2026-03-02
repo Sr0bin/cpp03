@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 17:10:39 by rorollin          #+#    #+#             */
-/*   Updated: 2026/02/28 19:05:07 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/03/02 14:40:26 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ std::string ClapTrap::selfName() const
 
 ClapTrap &ClapTrap::operator=(const ClapTrap &clap)
 {
+	std::cout << selfName() << " Copy assignement operator called.\n";
 	if (this != &clap)
 	{
 		_name = clap._name;
@@ -63,7 +64,7 @@ void	ClapTrap::attack(const std::string &target)
 		return ;
 	}
 	_ep--;
-	std::cout << selfName() << " attacks " << target << " , causing " << _ad << " points of damage!\n";
+	std::cout << selfName() << " attacks " << target << ", causing " << _ad << " points of damage!\n";
 }
 void	ClapTrap::takeDamage(unsigned int amount)
 {

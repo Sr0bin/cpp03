@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 17:46:36 by rorollin          #+#    #+#             */
-/*   Updated: 2026/02/28 19:22:50 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/03/02 14:43:50 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,31 +17,54 @@
 int	main()
 {
 	{
-	ClapTrap Default;
-	ClapTrap Thibault("Thibault");
+		ClapTrap Default;
+		ClapTrap Thibault("Thibault");
 
-	Default.attack("Thibault");
-	Thibault.beRepaired(9);
-	Thibault.beRepaired(9);
-	Thibault.beRepaired(9);
-	Thibault.takeDamage(9);
-	Thibault.takeDamage(9);
-	Thibault.takeDamage(9);
-	Thibault.attack("Default");
+		Default.attack("Thibault");
+		std::cout << "------------------\n";
+		Thibault.beRepaired(9);
+		Thibault.beRepaired(9);
+		Thibault.beRepaired(9);
+		Thibault.takeDamage(9);
+		Thibault.takeDamage(9);
+		Thibault.takeDamage(9);
+		Thibault.attack("Default");
 	}
+	std::cout << "------------------\n";
 
 	{
-	ScavTrap Antoine("Antoine");
-	Antoine.attack("Thibault");
-	Antoine.takeDamage(99);
-	Antoine.beRepaired(50);
-	Antoine.takeDamage(99);
-	Antoine.takeDamage(99);
-	Antoine.attack("Thibault");
-	Antoine.guardGate();
+		ScavTrap Antoine("Antoine");
+		ScavTrap AntoineCopy;
+		std::cout << "------------------\n";
+		AntoineCopy = Antoine;
+		Antoine.attack("Thibault");
+		Antoine.takeDamage(99);
+		Antoine.beRepaired(50);
+		Antoine.takeDamage(99);
+		Antoine.takeDamage(99);
+		std::cout << "------------------\n";
+		AntoineCopy.takeDamage(99);
+		AntoineCopy.takeDamage(99);
+		std::cout << "------------------\n";
+		Antoine.attack("Thibault");
+		Antoine.guardGate();
+		std::cout << "------------------\n";
+		AntoineCopy.guardGate();
 	}
+	std::cout << "------------------\n";
 
-	FragTrap *Florian = new FragTrap("Florian");
-	Florian->highFivesGuys();
-	delete Florian;
+	{
+		FragTrap	Milo("Milo");
+		FragTrap	Fab("Fab");
+		FragTrap *Florian = new FragTrap(Milo);
+		FragTrap	copied;
+		copied = *Florian;
+		Fab.takeDamage(5);
+		*Florian = Fab;
+		Milo.highFivesGuys();
+		Florian->highFivesGuys();
+		copied.highFivesGuys();
+		std::cout << "------------------\n";
+		delete Florian;
+	}
 }
