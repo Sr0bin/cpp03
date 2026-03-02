@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 17:46:36 by rorollin          #+#    #+#             */
-/*   Updated: 2026/03/02 14:43:50 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/03/02 15:01:52 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@ int	main()
 
 		Default.attack("Thibault");
 		std::cout << "------------------\n";
-		Thibault.beRepaired(9);
-		Thibault.beRepaired(9);
-		Thibault.beRepaired(9);
 		Thibault.takeDamage(9);
+		Thibault.beRepaired(10);
+		Thibault.beRepaired(9);
+		Thibault.beRepaired(9);
 		Thibault.takeDamage(9);
 		Thibault.takeDamage(9);
 		Thibault.attack("Default");

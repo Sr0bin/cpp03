@@ -6,7 +6,7 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 17:10:39 by rorollin          #+#    #+#             */
-/*   Updated: 2026/03/02 14:40:26 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/03/02 15:06:39 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,8 +100,10 @@ void	ClapTrap::beRepaired(unsigned int amount)
 		std::cout << selfName() << " tries to repair " << amount << "hp but only repairs "
 			<< _ep << "hp.\n";
 		_ep = 0;
+		_hp += amount;
 		return ;
 	}
 	std::cout << selfName() << " repairs itself " << amount << "hp.\n";
 	_ep -= amount;
+	_hp += amount;
 }

@@ -6,13 +6,13 @@
 /*   By: rorollin <rorollin@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 18:19:48 by rorollin          #+#    #+#             */
-/*   Updated: 2026/03/02 14:24:34 by rorollin         ###   ########.fr       */
+/*   Updated: 2026/03/02 14:58:59 by rorollin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScavTrap.hpp"
 
-ScavTrap::ScavTrap() : ClapTrap(), _gateKeeping(false)
+ScavTrap::ScavTrap() : _gateKeeping(false)
 {
 	_name = "ScavTrap";
 	_hp = 100;
